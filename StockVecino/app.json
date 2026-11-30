@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "StockVecino",
-    "slug": "StockVecino",
+    "slug": "stockvecino",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -20,8 +20,32 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
+      "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "pwa": {
+        "manifest": {
+          "name": "StockVecino - Gestión de Inventario",
+          "short_name": "StockVecino",
+          "description": "Aplicación para gestión de inventario y autenticación de usuarios.",
+          "start_url": "/",
+          "display": "standalone",
+          "background_color": "#208AEF",
+          "theme_color": "#208AEF",
+          "icons": [
+            {
+              "src": "./assets/images/icon.png",
+              "sizes": "192x192",
+              "type": "image/png"
+            },
+            {
+              "src": "./assets/images/icon.png",
+              "sizes": "512x512",
+              "type": "image/png"
+            }
+          ]
+        }
+      }
     },
     "plugins": [
       "expo-router",
@@ -32,11 +56,23 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "2d5f09a7-da77-4c83-9f7f-7d7508ebe485"
+      }
+    },
+    "owner": "yonahds-team"
   }
 }
